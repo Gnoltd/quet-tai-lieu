@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
 const PORT = 8791;
-const URL_ = `http://127.0.0.1:${PORT}/`;
+const URL_ = process.env.APP_URL ?? `http://127.0.0.1:${PORT}/`; // APP_URL=... để thử bản đã đưa lên mạng
 const dir = mkdtempSync(join(tmpdir(), 'quet-'));
 const root = new URL('../public', import.meta.url).pathname;
 let server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1', '--directory', root], { stdio: 'ignore' });
